@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Файлы для скачивания - Админ-панель</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon"><i class="fas fa-heart"></i></div>
+          <span>Admin Panel</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><i class="fas fa-chart-line"></i><span>Дашборд</span></a>
+        <a href="files.html" class="nav-item active"><i class="fas fa-folder"></i><span>Файлы</span></a>
+        <a href="releases.html" class="nav-item"><i class="fas fa-download"></i><span>Релизы</span></a>
+        <a href="users.html" class="nav-item"><i class="fas fa-users"></i><span>Пользователи</span></a>
+        <a href="licenses.html" class="nav-item"><i class="fas fa-key"></i><span>Лицензии</span></a>
+        <a href="settings.html" class="nav-item"><i class="fas fa-cog"></i><span>Настройки</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="../index.html" class="nav-item"><i class="fas fa-external-link-alt"></i><span>Открыть сайт</span></a>
+        <a href="login.html" class="nav-item logout"><i class="fas fa-sign-out-alt"></i><span>Выйти</span></a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-bar">
+        <div class="page-title">
+          <h1>Файлы для скачивания</h1>
+          <p>Управление установщиками и файлами</p>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- Upload Section -->
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-cloud-upload-alt"></i> Загрузить файлы</h2>
+          </div>
+          <div class="card-body">
+            <div class="upload-zone" id="uploadZone">
+              <div class="upload-icon">
+                <i class="fas fa-cloud-upload-alt"></i>
+              </div>
+              <h3>Перетащите файлы сюда</h3>
+              <p>или нажмите чтобы выбрать</p>
+              <input type="file" id="fileInput" multiple accept=".exe,.zip,.msi,.dmg,.AppImage,.deb" style="display: none;">
+              <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                <i class="fas fa-folder-open"></i> Выбрать файлы
+              </button>
+            </div>
+            
+            <div class="upload-info">
+              <h4><i class="fas fa-info-circle"></i> Инструкция:</h4>
+              <ol>
+                <li>Выберите файл установщика (.exe, .zip, .msi)</li>
+                <li>Файл будет сохранён в папку <code>downloads/</code></li>
+                <li>Ссылка на скачивание обновится автоматически</li>
+              </ol>
+              <div class="folder-path">
+                <strong>Папка с файлами:</strong>
+                <code id="downloadsPath">OnlyWeb/downloads/</code>
+                <button class="btn btn-sm btn-outline" onclick="openDownloadsFolder()">
+                  <i class="fas fa-folder-open"></i> Открыть папку
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Current Files -->
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-file-download"></i> Текущие файлы</h2>
+            <button class="btn btn-sm btn-outline" onclick="refreshFiles()">
+              <i class="fas fa-sync-alt"></i> Обновить
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="files-grid" id="filesGrid">
+              <!-- Files will be loaded here -->
+            </div>
+            
+            <div class="no-files" id="noFiles">
+              <i class="fas fa-inbox"></i>
+              <p>Файлы не найдены</p>
+              <span>Добавьте файлы в папку <code>downloads/</code></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Download Links Settings -->
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-link"></i> Настройка ссылок</h2>
+            <button class="btn btn-sm btn-primary" onclick="saveLinks()">
+              <i class="fas fa-save"></i> Сохранить
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="links-form">
+              <div class="form-group">
+                <label><i class="fab fa-windows"></i> Windows (.exe / .zip)</label>
+                <div class="link-input">
+                  <select id="windowsFile">
+                    <option value="">-- Выберите файл --</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label><i class="fab fa-linux"></i> Linux (.AppImage / .deb)</label>
+                <div class="link-input">
+                  <select id="linuxFile">
+                    <option value="">-- Выберите файл --</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label><i class="fab fa-apple"></i> macOS (.dmg)</label>
+                <div class="link-input">
+                  <select id="macFile">
+                    <option value="">-- Выберите файл --</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            
+            <div class="info-box">
+              <i class="fas fa-lightbulb"></i>
+              <p>После сохранения ссылки на главной странице сайта будут обновлены автоматически.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <style>
+    .upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: 16px;
+      padding: 60px 40px;
+      text-align: center;
+      transition: all 0.3s;
+      margin-bottom: 24px;
+    }
+    .upload-zone:hover, .upload-zone.dragover {
+      border-color: var(--primary);
+      background: rgba(124, 58, 237, 0.05);
+    }
+    .upload-icon {
+      font-size: 48px;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+    .upload-zone h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    .upload-zone p {
+      color: var(--text-gray);
+      margin-bottom: 20px;
+    }
+    .upload-info {
+      background: var(--bg-dark);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .upload-info h4 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      color: var(--secondary);
+    }
+    .upload-info ol {
+      margin-left: 20px;
+      color: var(--text-gray);
+      font-size: 14px;
+    }
+    .upload-info li {
+      margin-bottom: 8px;
+    }
+    .folder-path {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .folder-path code {
+      background: var(--bg-card);
+      padding: 6px 12px;
+      border-radius: 6px;
+      color: var(--secondary);
+    }
+    .files-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .file-card {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .file-card:hover {
+      border-color: var(--primary);
+    }
+    .file-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(124, 58, 237, 0.15);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--primary);
+    }
+    .file-icon.windows { color: #00a4ef; background: rgba(0, 164, 239, 0.15); }
+    .file-icon.linux { color: #f7b731; background: rgba(247, 183, 49, 0.15); }
+    .file-icon.mac { color: #999; background: rgba(153, 153, 153, 0.15); }
+    .file-info h4 {
+      font-size: 14px;
+      margin-bottom: 4px;
+      word-break: break-all;
+    }
+    .file-info span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .file-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .file-actions .btn {
+      flex: 1;
+      padding: 8px;
+      font-size: 12px;
+    }
+    .no-files {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-gray);
+    }
+    .no-files i {
+      font-size: 48px;
+      margin-bottom: 16px;
+      color: var(--text-muted);
+    }
+    .no-files p {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    .links-form {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .link-input select {
+      width: 100%;
+      padding: 12px;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: white;
+    }
+    @media (max-width: 968px) {
+      .links-form { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <script>
+    // Files data (stored in localStorage for demo)
+    let uploadedFiles = JSON.parse(localStorage.getItem('uploadedFiles') || '[]');
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      initUploadZone();
+      renderFiles();
+      loadLinkSettings();
+    });
+    
+    // Initialize drag & drop
+    function initUploadZone() {
+      const zone = document.getElementById('uploadZone');
+      const input = document.getElementById('fileInput');
+      
+      zone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        zone.classList.add('dragover');
+      });
+      
+      zone.addEventListener('dragleave', () => {
+        zone.classList.remove('dragover');
+      });
+      
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.classList.remove('dragover');
+        handleFiles(e.dataTransfer.files);
+      });
+      
+      input.addEventListener('change', (e) => {
+        handleFiles(e.target.files);
+      });
+    }
+    
+    // Handle uploaded files
+    function handleFiles(files) {
+      Array.from(files).forEach(file => {
+        const fileData = {
+          id: Date.now() + Math.random(),
+          name: file.name,
+          size: file.size,
+          type: getFileType(file.name),
+          date: new Date().toISOString(),
+          path: `downloads/${file.name}`
+        };
+        
+        uploadedFiles.push(fileData);
+        
+        // Show instruction to manually copy file
+        alert(`Файл "${file.name}" добавлен!\n\nВажно: Скопируйте файл вручную в папку:\nOnlyWeb/downloads/${file.name}`);
+      });
+      
+      localStorage.setItem('uploadedFiles', JSON.stringify(uploadedFiles));
+      renderFiles();
+      updateFileSelects();
+    }
+    
+    // Get file type from extension
+    function getFileType(filename) {
+      const ext = filename.split('.').pop().toLowerCase();
+      if (['exe', 'msi', 'zip'].includes(ext)) return 'windows';
+      if (['appimage', 'deb', 'rpm'].includes(ext)) return 'linux';
+      if (['dmg', 'pkg'].includes(ext)) return 'mac';
+      return 'other';
+    }
+    
+    // Render files grid
+    function renderFiles() {
+      const grid = document.getElementById('filesGrid');
+      const noFiles = document.getElementById('noFiles');
+      
+      if (uploadedFiles.length === 0) {
+        grid.style.display = 'none';
+        noFiles.style.display = 'block';
+        return;
+      }
+      
+      grid.style.display = 'grid';
+      noFiles.style.display = 'none';
+      
+      grid.innerHTML = uploadedFiles.map(file => `
+        <div class="file-card">
+          <div class="file-icon ${file.type}">
+            <i class="fab fa-${file.type === 'windows' ? 'windows' : file.type === 'linux' ? 'linux' : file.type === 'mac' ? 'apple' : 'file'}"></i>
+          </div>
+          <div class="file-info">
+            <h4>${file.name}</h4>
+            <span>${formatBytes(file.size)} • ${new Date(file.date).toLocaleDateString('ru-RU')}</span>
+          </div>
+          <div class="file-actions">
+            <a href="../${file.path}" class="btn btn-outline" download>
+              <i class="fas fa-download"></i>
+            </a>
+            <button class="btn btn-outline" onclick="copyLink('${file.path}')" title="Копировать ссылку">
+              <i class="fas fa-link"></i>
+            </button>
+            <button class="btn btn-outline" onclick="deleteFile('${file.id}')" title="Удалить">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+      
+      updateFileSelects();
+    }
+    
+    // Update file selects for link settings
+    function updateFileSelects() {
+      const windowsSelect = document.getElementById('windowsFile');
+      const linuxSelect = document.getElementById('linuxFile');
+      const macSelect = document.getElementById('macFile');
+      
+      const windowsFiles = uploadedFiles.filter(f => f.type === 'windows');
+      const linuxFiles = uploadedFiles.filter(f => f.type === 'linux');
+      const macFiles = uploadedFiles.filter(f => f.type === 'mac');
+      
+      windowsSelect.innerHTML = '<option value="">-- Выберите файл --</option>' + 
+        windowsFiles.map(f => `<option value="${f.path}">${f.name}</option>`).join('');
+      
+      linuxSelect.innerHTML = '<option value="">-- Выберите файл --</option>' + 
+        linuxFiles.map(f => `<option value="${f.path}">${f.name}</option>`).join('');
+      
+      macSelect.innerHTML = '<option value="">-- Выберите файл --</option>' + 
+        macFiles.map(f => `<option value="${f.path}">${f.name}</option>`).join('');
+    }
+    
+    // Delete file
+    function deleteFile(id) {
+      if (!confirm('Удалить файл?')) return;
+      uploadedFiles = uploadedFiles.filter(f => f.id != id);
+      localStorage.setItem('uploadedFiles', JSON.stringify(uploadedFiles));
+      renderFiles();
+    }
+    
+    // Copy download link
+    function copyLink(path) {
+      const fullUrl = window.location.origin + '/' + path;
+      navigator.clipboard.writeText(fullUrl);
+      alert('Ссылка скопирована!');
+    }
+    
+    // Save link settings
+    function saveLinks() {
+      const settings = {
+        windows: document.getElementById('windowsFile').value,
+        linux: document.getElementById('linuxFile').value,
+        mac: document.getElementById('macFile').value
+      };
+      localStorage.setItem('downloadLinks', JSON.stringify(settings));
+      alert('Ссылки сохранены!');
+    }
+    
+    // Load link settings
+    function loadLinkSettings() {
+      const settings = JSON.parse(localStorage.getItem('downloadLinks') || '{}');
+      if (settings.windows) document.getElementById('windowsFile').value = settings.windows;
+      if (settings.linux) document.getElementById('linuxFile').value = settings.linux;
+      if (settings.mac) document.getElementById('macFile').value = settings.mac;
+    }
+    
+    // Open downloads folder (instruction)
+    function openDownloadsFolder() {
+      alert('Откройте папку:\nOnlyWeb/downloads/\n\nПоложите сюда файлы установщиков.');
+    }
+    
+    // Refresh files list
+    function refreshFiles() {
+      renderFiles();
+      alert('Список обновлён!\n\nЕсли файлы не появились, убедитесь что они находятся в папке downloads/');
+    }
+    
+    // Format bytes
+    function formatBytes(bytes) {
+      if (!bytes || bytes === 0) return '0 Bytes';
+      const k = 1024;
+      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+    }
+  </script>
+</body>
+</html>
+

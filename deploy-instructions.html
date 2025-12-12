@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Инструкция по деплою</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 32px;
+    }
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+    }
+    .method {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      border-left: 4px solid #667eea;
+    }
+    .method h2 {
+      color: #667eea;
+      margin-bottom: 16px;
+      font-size: 24px;
+    }
+    .step {
+      background: white;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border: 1px solid #e0e0e0;
+    }
+    .step-number {
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      background: #667eea;
+      color: white;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 28px;
+      font-weight: bold;
+      margin-right: 12px;
+    }
+    code {
+      background: #f4f4f4;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+    }
+    .btn {
+      display: inline-block;
+      background: #667eea;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-top: 12px;
+      transition: all 0.3s;
+    }
+    .btn:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+    }
+    .warning {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+    .warning strong {
+      color: #856404;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🚀 Деплой сайта</h1>
+    <p class="subtitle">Выбери способ размещения сайта в интернете</p>
+
+    <!-- Метод 1: Netlify -->
+    <div class="method">
+      <h2>⭐ Вариант 1: Netlify (Самый простой!)</h2>
+      <div class="step">
+        <span class="step-number">1</span>
+        <strong>Зарегистрируйся:</strong> <a href="https://app.netlify.com" target="_blank">app.netlify.com</a>
+      </div>
+      <div class="step">
+        <span class="step-number">2</span>
+        <strong>Деплой:</strong> Нажми "Add new site" → "Deploy manually" → Перетащи папку <code>OnlyWeb</code>
+      </div>
+      <div class="step">
+        <span class="step-number">3</span>
+        <strong>Домен:</strong> Site settings → Domain management → Add custom domain
+      </div>
+      <a href="https://app.netlify.com" target="_blank" class="btn">Открыть Netlify</a>
+    </div>
+
+    <!-- Метод 2: GitHub Pages -->
+    <div class="method">
+      <h2>📦 Вариант 2: GitHub Pages</h2>
+      <div class="step">
+        <span class="step-number">1</span>
+        <strong>Создай репозиторий:</strong> <a href="https://github.com/new" target="_blank">github.com/new</a>
+      </div>
+      <div class="step">
+        <span class="step-number">2</span>
+        <strong>Загрузи файлы:</strong> Используй Git или загрузи через веб-интерфейс
+      </div>
+      <div class="step">
+        <span class="step-number">3</span>
+        <strong>Включи Pages:</strong> Settings → Pages → Source: main branch
+      </div>
+      <a href="https://github.com/new" target="_blank" class="btn">Создать репозиторий</a>
+    </div>
+
+    <!-- Метод 3: Vercel -->
+    <div class="method">
+      <h2>⚡ Вариант 3: Vercel</h2>
+      <div class="step">
+        <span class="step-number">1</span>
+        <strong>Зарегистрируйся:</strong> <a href="https://vercel.com" target="_blank">vercel.com</a>
+      </div>
+      <div class="step">
+        <span class="step-number">2</span>
+        <strong>Импортируй:</strong> Import Git Repository или загрузи папку
+      </div>
+      <div class="step">
+        <span class="step-number">3</span>
+        <strong>Домен:</strong> Settings → Domains → Add domain
+      </div>
+      <a href="https://vercel.com" target="_blank" class="btn">Открыть Vercel</a>
+    </div>
+
+    <div class="warning">
+      <strong>⚠️ Важно про домен Squarespace:</strong><br>
+      Встроенный домен <code>synthesizer-clover-czkw.squarespace.com</code> может не работать с внешним хостингом.<br><br>
+      <strong>Рекомендация:</strong> Купи свой домен (например, через Namecheap за $10/год) и подключи его к Netlify/GitHub Pages.
+    </div>
+
+    <div style="margin-top: 30px; text-align: center;">
+      <a href="index.html" style="color: #667eea; text-decoration: none;">← Вернуться на главную</a>
+    </div>
+  </div>
+</body>
+</html>
+

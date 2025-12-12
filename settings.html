@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Настройки - Админ-панель</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon"><i class="fas fa-heart"></i></div>
+          <span>Admin Panel</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><i class="fas fa-chart-line"></i><span>Дашборд</span></a>
+        <a href="releases.html" class="nav-item"><i class="fas fa-download"></i><span>Релизы</span></a>
+        <a href="users.html" class="nav-item"><i class="fas fa-users"></i><span>Пользователи</span></a>
+        <a href="licenses.html" class="nav-item"><i class="fas fa-key"></i><span>Лицензии</span></a>
+        <a href="settings.html" class="nav-item active"><i class="fas fa-cog"></i><span>Настройки</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="../index.html" class="nav-item"><i class="fas fa-external-link-alt"></i><span>Открыть сайт</span></a>
+        <a href="login.html" class="nav-item logout"><i class="fas fa-sign-out-alt"></i><span>Выйти</span></a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-bar">
+        <div class="page-title">
+          <h1>Настройки</h1>
+          <p>Конфигурация сайта и GitHub</p>
+        </div>
+        <div class="top-bar-actions">
+          <button class="btn btn-primary" onclick="saveAllSettings()">
+            <i class="fas fa-save"></i> Сохранить все
+          </button>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- GitHub Settings -->
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fab fa-github"></i> GitHub настройки</h2>
+          </div>
+          <div class="card-body">
+            <div class="settings-form">
+              <div class="form-group">
+                <label><i class="fas fa-user"></i> Владелец репозитория</label>
+                <input type="text" id="repoOwner" value="loila4404-crypto" placeholder="username">
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-book"></i> Название репозитория</label>
+                <input type="text" id="repoName" value="OnlyCliker" placeholder="repository-name">
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-key"></i> GitHub Token (опционально)</label>
+                <input type="password" id="githubToken" placeholder="ghp_xxxxxxxxxxxxx">
+                <small style="color: var(--text-muted); font-size: 12px; margin-top: 6px; display: block;">
+                  Токен нужен для приватных репозиториев или увеличения лимита API
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Download Files Naming -->
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-file-download"></i> Имена файлов для скачивания</h2>
+          </div>
+          <div class="card-body">
+            <div class="settings-form">
+              <div class="form-group">
+                <label><i class="fab fa-windows"></i> Windows Installer (.exe)</label>
+                <input type="text" id="winExeName" value="OnlyFans-Liker-Setup.exe">
+              </div>
+              <div class="form-group">
+                <label><i class="fab fa-windows"></i> Windows Portable (.zip)</label>
+                <input type="text" id="winPortableName" value="OnlyFans-Liker-Portable.zip">
+              </div>
+              <div class="form-group">
+                <label><i class="fab fa-linux"></i> Linux AppImage</label>
+                <input type="text" id="linuxAppImageName" value="OnlyFans-Liker.AppImage">
+              </div>
+              <div class="form-group">
+                <label><i class="fab fa-linux"></i> Linux Deb</label>
+                <input type="text" id="linuxDebName" value="OnlyFans-Liker.deb">
+              </div>
+            </div>
+            <div class="info-box" style="margin-top: 20px;">
+              <i class="fas fa-info-circle"></i>
+              <p>Эти имена должны совпадать с именами файлов в релизах GitHub. Ссылки автоматически формируются: <code>https://github.com/{owner}/{repo}/releases/latest/download/{filename}</code></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Site Settings -->
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-globe"></i> Настройки сайта</h2>
+          </div>
+          <div class="card-body">
+            <div class="settings-form">
+              <div class="form-group">
+                <label><i class="fas fa-heading"></i> Название сайта</label>
+                <input type="text" id="siteName" value="OnlyFans Liker">
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-align-left"></i> Описание</label>
+                <textarea id="siteDescription" rows="3" style="width: 100%; padding: 12px; background: var(--bg-dark); border: 1px solid var(--border); border-radius: 10px; color: white; resize: vertical;">Профессиональный инструмент для автоматического лайкинга постов на OnlyFans</textarea>
+              </div>
+              <div class="form-group">
+                <label><i class="fab fa-telegram"></i> Telegram канал</label>
+                <input type="text" id="telegramLink" placeholder="https://t.me/yourchannel">
+              </div>
+              <div class="form-group">
+                <label><i class="fab fa-discord"></i> Discord сервер</label>
+                <input type="text" id="discordLink" placeholder="https://discord.gg/invite">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Credentials -->
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-user-shield"></i> Данные администратора</h2>
+          </div>
+          <div class="card-body">
+            <div class="settings-form">
+              <div class="form-group">
+                <label><i class="fas fa-user"></i> Логин</label>
+                <input type="text" id="adminUsername" value="admin">
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-lock"></i> Новый пароль</label>
+                <input type="password" id="adminPassword" placeholder="Оставьте пустым, если не хотите менять">
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-lock"></i> Подтвердите пароль</label>
+                <input type="password" id="adminPasswordConfirm" placeholder="Повторите новый пароль">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <style>
+    .settings-form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 768px) {
+      .settings-form { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <script>
+    function saveAllSettings() {
+      const settings = {
+        github: {
+          owner: document.getElementById('repoOwner').value,
+          repo: document.getElementById('repoName').value,
+          token: document.getElementById('githubToken').value
+        },
+        files: {
+          winExe: document.getElementById('winExeName').value,
+          winPortable: document.getElementById('winPortableName').value,
+          linuxAppImage: document.getElementById('linuxAppImageName').value,
+          linuxDeb: document.getElementById('linuxDebName').value
+        },
+        site: {
+          name: document.getElementById('siteName').value,
+          description: document.getElementById('siteDescription').value,
+          telegram: document.getElementById('telegramLink').value,
+          discord: document.getElementById('discordLink').value
+        }
+      };
+      
+      localStorage.setItem('siteSettings', JSON.stringify(settings));
+      alert('Настройки сохранены!');
+    }
+    
+    // Load settings on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      const settings = JSON.parse(localStorage.getItem('siteSettings') || '{}');
+      if (settings.github) {
+        document.getElementById('repoOwner').value = settings.github.owner || 'loila4404-crypto';
+        document.getElementById('repoName').value = settings.github.repo || 'OnlyCliker';
+      }
+      if (settings.site) {
+        document.getElementById('siteName').value = settings.site.name || 'OnlyFans Liker';
+        document.getElementById('telegramLink').value = settings.site.telegram || '';
+        document.getElementById('discordLink').value = settings.site.discord || '';
+      }
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Релизы - Админ-панель</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon"><i class="fas fa-heart"></i></div>
+          <span>Admin Panel</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><i class="fas fa-chart-line"></i><span>Дашборд</span></a>
+        <a href="releases.html" class="nav-item active"><i class="fas fa-download"></i><span>Релизы</span></a>
+        <a href="users.html" class="nav-item"><i class="fas fa-users"></i><span>Пользователи</span></a>
+        <a href="licenses.html" class="nav-item"><i class="fas fa-key"></i><span>Лицензии</span></a>
+        <a href="settings.html" class="nav-item"><i class="fas fa-cog"></i><span>Настройки</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="../index.html" class="nav-item"><i class="fas fa-external-link-alt"></i><span>Открыть сайт</span></a>
+        <a href="login.html" class="nav-item logout"><i class="fas fa-sign-out-alt"></i><span>Выйти</span></a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-bar">
+        <div class="page-title">
+          <h1>Управление релизами</h1>
+          <p>GitHub releases и файлы для скачивания</p>
+        </div>
+        <div class="top-bar-actions">
+          <button class="btn btn-primary" onclick="syncAllReleases()">
+            <i class="fas fa-sync-alt"></i> Синхронизировать
+          </button>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- Current Version Card -->
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-tag"></i> Текущая версия</h2>
+          </div>
+          <div class="card-body">
+            <div class="current-version">
+              <div class="version-display">
+                <span class="version-number" id="currentVersion">v1.3.0</span>
+                <span class="version-status published">
+                  <i class="fas fa-check-circle"></i> Опубликовано
+                </span>
+              </div>
+              <div class="version-info">
+                <p><strong>Дата публикации:</strong> <span id="publishDate">-</span></p>
+                <p><strong>Всего загрузок:</strong> <span id="totalDownloadsRelease">0</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- All Releases -->
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-history"></i> Все релизы</h2>
+          </div>
+          <div class="card-body">
+            <div class="releases-list" id="releasesList">
+              <div class="loading">
+                <i class="fas fa-spinner fa-spin"></i> Загрузка релизов...
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upload New Release -->
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-cloud-upload-alt"></i> Загрузить новый релиз</h2>
+          </div>
+          <div class="card-body">
+            <div class="info-box" style="margin-bottom: 20px;">
+              <i class="fas fa-info-circle"></i>
+              <p>Для создания нового релиза используйте GitHub Releases. После публикации на GitHub, нажмите "Синхронизировать" для обновления ссылок на сайте.</p>
+            </div>
+            
+            <div class="upload-steps">
+              <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                  <h4>Создайте релиз на GitHub</h4>
+                  <p>Перейдите в раздел Releases вашего репозитория</p>
+                  <a href="https://github.com/loila4404-crypto/OnlyCliker/releases/new" target="_blank" class="btn btn-outline btn-sm">
+                    <i class="fab fa-github"></i> Создать релиз
+                  </a>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                  <h4>Загрузите файлы</h4>
+                  <p>Добавьте установщики для Windows и Linux</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                  <h4>Синхронизируйте</h4>
+                  <p>Нажмите кнопку синхронизации выше</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <style>
+    .current-version {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .version-display {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .version-number {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .version-status {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .version-status.published {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--success);
+    }
+    .version-info {
+      text-align: right;
+    }
+    .version-info p {
+      font-size: 14px;
+      color: var(--text-gray);
+      margin: 4px 0;
+    }
+    .releases-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .release-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px;
+      background: var(--bg-dark);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .release-item-info h3 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+    .release-item-info p {
+      font-size: 13px;
+      color: var(--text-gray);
+    }
+    .release-item-stats {
+      display: flex;
+      gap: 24px;
+    }
+    .release-stat {
+      text-align: center;
+    }
+    .release-stat-value {
+      display: block;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .release-stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-gray);
+    }
+    .upload-steps {
+      display: flex;
+      gap: 24px;
+    }
+    .step {
+      flex: 1;
+      display: flex;
+      gap: 16px;
+      padding: 20px;
+      background: var(--bg-dark);
+      border-radius: 12px;
+    }
+    .step-number {
+      width: 36px;
+      height: 36px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .step-content h4 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+    .step-content p {
+      font-size: 13px;
+      color: var(--text-gray);
+      margin-bottom: 12px;
+    }
+  </style>
+
+  <script>
+    const GITHUB_REPO = 'loila4404-crypto/OnlyCliker';
+    
+    document.addEventListener('DOMContentLoaded', loadReleases);
+    
+    async function loadReleases() {
+      const container = document.getElementById('releasesList');
+      
+      try {
+        const response = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases`);
+        const releases = await response.json();
+        
+        if (!releases.length) {
+          container.innerHTML = '<p style="text-align: center; color: var(--text-gray);">Релизов пока нет</p>';
+          return;
+        }
+        
+        // Update current version
+        const latest = releases[0];
+        document.getElementById('currentVersion').textContent = latest.tag_name;
+        document.getElementById('publishDate').textContent = new Date(latest.published_at).toLocaleDateString('ru-RU');
+        
+        const totalDownloads = latest.assets.reduce((sum, a) => sum + a.download_count, 0);
+        document.getElementById('totalDownloadsRelease').textContent = totalDownloads.toLocaleString();
+        
+        // Render all releases
+        container.innerHTML = releases.map(release => {
+          const downloads = release.assets.reduce((sum, a) => sum + a.download_count, 0);
+          const date = new Date(release.published_at).toLocaleDateString('ru-RU');
+          
+          return `
+            <div class="release-item">
+              <div class="release-item-info">
+                <h3>${release.tag_name} ${release.prerelease ? '<span style="color: var(--warning);">(Pre-release)</span>' : ''}</h3>
+                <p>${date} • ${release.assets.length} файлов</p>
+              </div>
+              <div class="release-item-stats">
+                <div class="release-stat">
+                  <span class="release-stat-value">${downloads.toLocaleString()}</span>
+                  <span class="release-stat-label">Загрузок</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+        
+      } catch (error) {
+        container.innerHTML = '<p style="text-align: center; color: var(--danger);">Ошибка загрузки</p>';
+      }
+    }
+    
+    function syncAllReleases() {
+      loadReleases();
+      alert('Релизы синхронизированы!');
+    }
+  </script>
+</body>
+</html>
+

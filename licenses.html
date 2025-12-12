@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лицензии - Админ-панель</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon"><i class="fas fa-heart"></i></div>
+          <span>Admin Panel</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><i class="fas fa-chart-line"></i><span>Дашборд</span></a>
+        <a href="releases.html" class="nav-item"><i class="fas fa-download"></i><span>Релизы</span></a>
+        <a href="users.html" class="nav-item"><i class="fas fa-users"></i><span>Пользователи</span></a>
+        <a href="licenses.html" class="nav-item active"><i class="fas fa-key"></i><span>Лицензии</span></a>
+        <a href="settings.html" class="nav-item"><i class="fas fa-cog"></i><span>Настройки</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="../index.html" class="nav-item"><i class="fas fa-external-link-alt"></i><span>Открыть сайт</span></a>
+        <a href="login.html" class="nav-item logout"><i class="fas fa-sign-out-alt"></i><span>Выйти</span></a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-bar">
+        <div class="page-title">
+          <h1>Лицензии</h1>
+          <p>Управление лицензионными ключами</p>
+        </div>
+        <div class="top-bar-actions">
+          <button class="btn btn-primary" onclick="generateLicense()">
+            <i class="fas fa-plus"></i> Создать ключ
+          </button>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- Stats -->
+        <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="stat-card">
+            <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+            <div class="stat-info">
+              <span class="stat-value">892</span>
+              <span class="stat-label">Активных</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange"><i class="fas fa-clock"></i></div>
+            <div class="stat-info">
+              <span class="stat-value">45</span>
+              <span class="stat-label">Истекающих</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="fas fa-key"></i></div>
+            <div class="stat-info">
+              <span class="stat-value">1,250</span>
+              <span class="stat-label">Всего создано</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Generate License Card -->
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-magic"></i> Генератор ключей</h2>
+          </div>
+          <div class="card-body">
+            <div class="license-generator">
+              <div class="gen-options">
+                <div class="form-group">
+                  <label>Тип лицензии</label>
+                  <select id="licenseType">
+                    <option value="pro">Pro ($19/мес)</option>
+                    <option value="enterprise">Enterprise ($99/мес)</option>
+                    <option value="lifetime">Lifetime ($299)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Срок действия</label>
+                  <select id="licenseDuration">
+                    <option value="1">1 месяц</option>
+                    <option value="3">3 месяца</option>
+                    <option value="6">6 месяцев</option>
+                    <option value="12">12 месяцев</option>
+                    <option value="0">Бессрочно</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Количество</label>
+                  <input type="number" id="licenseCount" value="1" min="1" max="100">
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="generateLicense()">
+                <i class="fas fa-key"></i> Сгенерировать
+              </button>
+              <div class="generated-keys" id="generatedKeys" style="display: none;">
+                <h4>Сгенерированные ключи:</h4>
+                <div class="keys-list" id="keysList"></div>
+                <button class="btn btn-outline btn-sm" onclick="copyAllKeys()">
+                  <i class="fas fa-copy"></i> Копировать все
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Licenses Table -->
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-list"></i> Все лицензии</h2>
+            <div class="filter-tabs">
+              <button class="filter-tab active">Все</button>
+              <button class="filter-tab">Активные</button>
+              <button class="filter-tab">Неактивные</button>
+            </div>
+          </div>
+          <div class="card-body" style="padding: 0;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Ключ</th>
+                  <th>Тип</th>
+                  <th>Пользователь</th>
+                  <th>Статус</th>
+                  <th>Истекает</th>
+                  <th>Действия</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code class="license-key">OFLK-PRO-XXXX-XXXX</code></td>
+                  <td><span class="plan-badge pro">Pro</span></td>
+                  <td>john@example.com</td>
+                  <td><span class="status-badge active"><i class="fas fa-check"></i> Активна</span></td>
+                  <td>10.01.2025</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="btn-action" title="Копировать"><i class="fas fa-copy"></i></button>
+                      <button class="btn-action" title="Отозвать"><i class="fas fa-ban"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code class="license-key">OFLK-ENT-YYYY-YYYY</code></td>
+                  <td><span class="plan-badge enterprise">Enterprise</span></td>
+                  <td>alex@example.com</td>
+                  <td><span class="status-badge active"><i class="fas fa-check"></i> Активна</span></td>
+                  <td>05.03.2025</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="btn-action" title="Копировать"><i class="fas fa-copy"></i></button>
+                      <button class="btn-action" title="Отозвать"><i class="fas fa-ban"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code class="license-key">OFLK-LFT-ZZZZ-ZZZZ</code></td>
+                  <td><span class="plan-badge lifetime">Lifetime</span></td>
+                  <td>—</td>
+                  <td><span class="status-badge inactive">Не активирована</span></td>
+                  <td>Бессрочно</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="btn-action" title="Копировать"><i class="fas fa-copy"></i></button>
+                      <button class="btn-action" title="Удалить"><i class="fas fa-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <style>
+    .license-generator { display: flex; flex-direction: column; gap: 20px; }
+    .gen-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .gen-options select, .gen-options input { width: 100%; padding: 12px; background: var(--bg-dark); border: 1px solid var(--border); border-radius: 10px; color: white; }
+    .generated-keys { padding: 20px; background: var(--bg-dark); border-radius: 12px; margin-top: 10px; }
+    .generated-keys h4 { margin-bottom: 12px; font-size: 14px; color: var(--text-gray); }
+    .keys-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .key-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: var(--bg-card); border-radius: 8px; }
+    .key-item code { font-family: monospace; color: var(--secondary); }
+    .license-key { font-family: monospace; background: var(--bg-dark); padding: 6px 10px; border-radius: 6px; color: var(--secondary); font-size: 13px; }
+    .filter-tabs { display: flex; gap: 8px; }
+    .filter-tab { padding: 6px 14px; background: transparent; border: 1px solid var(--border); border-radius: 6px; color: var(--text-gray); cursor: pointer; font-size: 13px; }
+    .filter-tab.active { background: var(--primary); border-color: var(--primary); color: white; }
+    .plan-badge.lifetime { background: rgba(234, 179, 8, 0.2); color: #fbbf24; }
+    .status-badge.inactive { background: rgba(107, 114, 128, 0.15); color: #9ca3af; }
+    .data-table { width: 100%; border-collapse: collapse; }
+    .data-table th, .data-table td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--border); }
+    .data-table th { background: var(--bg-dark); color: var(--text-gray); font-size: 13px; font-weight: 600; }
+    .action-btns { display: flex; gap: 8px; }
+    .btn-action { width: 32px; height: 32px; background: var(--bg-dark); border: 1px solid var(--border); border-radius: 8px; color: var(--text-gray); cursor: pointer; }
+    .btn-action:hover { background: var(--primary); color: white; border-color: var(--primary); }
+    .status-badge.active { background: rgba(34, 197, 94, 0.15); color: #22c55e; display: flex; align-items: center; gap: 6px; width: fit-content; padding: 4px 10px; border-radius: 20px; font-size: 12px; }
+  </style>
+
+  <script>
+    function generateLicense() {
+      const type = document.getElementById('licenseType').value;
+      const count = parseInt(document.getElementById('licenseCount').value);
+      const prefix = type === 'pro' ? 'PRO' : type === 'enterprise' ? 'ENT' : 'LFT';
+      
+      const keys = [];
+      for (let i = 0; i < count; i++) {
+        const key = `OFLK-${prefix}-${randomStr(4)}-${randomStr(4)}`;
+        keys.push(key);
+      }
+      
+      const container = document.getElementById('generatedKeys');
+      const list = document.getElementById('keysList');
+      
+      list.innerHTML = keys.map(k => `
+        <div class="key-item">
+          <code>${k}</code>
+          <button class="btn-action" onclick="copyKey('${k}')"><i class="fas fa-copy"></i></button>
+        </div>
+      `).join('');
+      
+      container.style.display = 'block';
+    }
+    
+    function randomStr(len) {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let result = '';
+      for (let i = 0; i < len; i++) {
+        result += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return result;
+    }
+    
+    function copyKey(key) {
+      navigator.clipboard.writeText(key);
+      alert('Ключ скопирован!');
+    }
+    
+    function copyAllKeys() {
+      const keys = Array.from(document.querySelectorAll('.key-item code')).map(el => el.textContent);
+      navigator.clipboard.writeText(keys.join('\n'));
+      alert('Все ключи скопированы!');
+    }
+  </script>
+</body>
+</html>
+
